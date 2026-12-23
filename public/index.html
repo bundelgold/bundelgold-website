@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bundel Gold · Our website is dropping soon</title>
+<meta name="description" content="Our website is dropping soon. Until then, order on WhatsApp.">
+<meta name="theme-color" content="#2A1408">
+<link rel="canonical" href="https://bundelgold.com/">
+<!-- The picture and words WhatsApp shows when somebody shares the link. -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bundelgold.com/">
+<meta property="og:title" content="Bundel Gold">
+<meta property="og:description" content="Our website is dropping soon. Until then, order on WhatsApp.">
+<meta property="og:image" content="https://bundelgold.com/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" type="image/png" href="assets/icon.png">
+<script>
+  // Phones only: a touch screen whose shorter side is under 600 px. Tablets start at 600 px, laptops at 720 px.
+  // Everything else never gets the video, not even as a hidden download.
+  (function () {
+    var root = document.documentElement;
+    if (Math.min(screen.width, screen.height) < 600 && matchMedia('(any-pointer: coarse)').matches) root.classList.add('phone');
+    try { if (localStorage.getItem('bundelgold-lang') === 'hi') root.lang = root.dataset.lang = 'hi'; } catch (e) {}
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Tiro+Devanagari+Hindi&family=Hind:wght@500;600&family=Jost:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --haldi: #F6E2AE; --sun: #F9D27A; --paper: #FFFBEF; --terra: #B04E26; --terra-dark: #7E3519;
+    --green: #1F5B45; --green-dark: #143E30; --ink: #2B2118; --muted: #6A5640; --rule: #D9BC78; --brown: #2A1408;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: var(--haldi); -webkit-text-size-adjust: 100%; }
+  body { color: var(--ink); font: 500 17px/1.5 'Jost', sans-serif; }
+  html[data-lang="hi"] body { font-family: 'Hind', sans-serif; }
+  html[data-lang="en"] .t-hi, html[data-lang="hi"] .t-en { display: none; }
+  a { color: inherit; text-decoration: none; }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--terra); outline-offset: 3px; }
+  svg { flex: none; }
+
+  /* ---------- Tablets and laptops: your churning lady on the haldi background, no video ---------- */
+  .page { position: relative; min-height: 100vh; min-height: 100svh; display: grid; grid-template: auto 1fr / 1fr 1fr; column-gap: 48px;
+    max-width: 1320px; margin: 0 auto; padding: 0 56px; }
+  header { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; height: 96px; }
+  .wm { font: 400 30px/1 'Young Serif', serif; color: var(--green); white-space: nowrap; }
+  .wm span { color: #97690F; }
+  .lang { display: inline-flex; background: var(--paper); border: 1.5px solid var(--rule); border-radius: 40px; padding: 3px; }
+  .lang button { border: 0; background: none; cursor: pointer; font: 600 14px/1 'Jost', sans-serif; color: var(--muted); height: 38px; min-width: 46px; padding: 0 12px; border-radius: 30px; }
+  .lang button[lang="hi"] { font: 600 16px/1 'Hind', sans-serif; padding-top: 3px; }
+  .lang button[aria-pressed="true"] { background: var(--terra); color: var(--paper); }
+
+  main { align-self: center; padding: 24px 0 96px; }
+  h1 { font: 400 clamp(46px, 5.2vw, 72px)/1.08 'Young Serif', serif; color: var(--terra-dark); text-wrap: balance; }
+  html[data-lang="hi"] h1 { font: 400 clamp(48px, 5.4vw, 74px)/1.2 'Tiro Devanagari Hindi', serif; }
+  .until { font-size: 21px; margin-top: 32px; }
+  .order { display: inline-flex; align-items: center; justify-content: center; gap: 12px; margin-top: 12px; min-height: 60px; padding: 0 32px; border-radius: 60px;
+    background: var(--green); color: #FBF3DC; font-weight: 600; font-size: 20px; line-height: 1.2; transition: background .15s; }
+  .order:hover { background: var(--green-dark); }
+  html[data-lang="hi"] .order { padding-top: 3px; }
+  .follow { margin-top: 44px; }
+  .follow ul { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+  .follow a { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 20px; border: 1.5px solid var(--terra-dark); border-radius: 48px;
+    color: var(--terra-dark); font: 600 16px/1 'Jost', sans-serif; transition: background .15s, color .15s; }
+  .follow a:hover { background: var(--terra-dark); color: var(--paper); }
+
+  .art { position: relative; align-self: end; height: min(74vh, 640px); overflow: hidden; }
+  .art::before { content: ''; position: absolute; left: 50%; bottom: 0; width: min(100%, 600px); aspect-ratio: 2 / 1; transform: translateX(-50%); background: var(--sun); border-radius: 600px 600px 0 0; }
+  .art::after { content: ''; position: absolute; inset: 0; background: url(assets/lady.webp) center bottom / contain no-repeat; }
+  .video { display: none; }
+
+  @media (max-width: 899px) {
+    .page { grid-template: auto auto 1fr / 1fr; padding: 0 clamp(20px, 6vw, 56px); }
+    main { padding: 40px 0 48px; }
+    .art { height: clamp(300px, 44vh, 520px); width: 100%; }
+  }
+
+  /* ---------- Phones: the ghee video fills the screen, words sit on a dark fade at the bottom ---------- */
+  .phone, .phone body { background: var(--brown); }
+  .phone .art { display: none; }
+  .phone .video { display: block; position: fixed; inset: 0; height: 100vh; height: 100lvh; overflow: hidden; background: url(assets/ghee-still.jpg) center / cover; }
+  .phone .video video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .5s; }
+  .phone .video video.on { opacity: 1; }
+  .phone .video::after { content: ''; position: absolute; inset: 0;
+    background: linear-gradient(to bottom, rgba(42,20,8,.74) 0, rgba(42,20,8,.62) 52px, rgba(42,20,8,0) 124px); }
+  .phone .page { --side: max(20px, env(safe-area-inset-left), env(safe-area-inset-right)); display: flex; flex-direction: column; padding: 0 var(--side); color: #FFF6DF; }
+  .phone header { height: 76px; flex: none; }
+  .phone .wm { font-size: 24px; color: #FFF6DF; }
+  .phone .wm span { color: var(--sun); }
+  .phone .lang { background: rgba(42,20,8,.55); border-color: rgba(255,246,223,.45); }
+  .phone .lang button { color: #FFF6DF; }
+  .phone .lang button[aria-pressed="true"] { background: #FFF6DF; color: var(--brown); }
+  /* The fade belongs to the words, so it is only as tall as they are and the rest of the screen is clear video. */
+  .phone main { margin: auto calc(-1 * var(--side)) 0; align-self: stretch; padding: 104px var(--side) calc(20px + env(safe-area-inset-bottom));
+    background: linear-gradient(to bottom, rgba(42,20,8,0) 0, rgba(42,20,8,.5) 60px, rgba(42,20,8,.76) 106px, rgba(42,20,8,.88) 230px, rgba(42,20,8,.94) 100%); }
+  .phone h1 { font-size: clamp(34px, 10.6vw, 46px); color: #FFF6DF; }
+  html.phone[data-lang="hi"] h1 { font-size: clamp(36px, 11vw, 48px); }
+  .phone .until { font-size: 19px; margin-top: 12px; }
+  .phone .order { display: flex; margin-top: 8px; background: var(--sun); color: var(--brown); }
+  .phone .follow { margin-top: 24px; }
+  .phone .follow ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+  .phone .follow a { border-color: rgba(255,246,223,.5); color: #FFF6DF; font-size: 15px; padding: 0 4px; gap: 7px; }
+  .phone .follow a:hover { background: none; color: #FFF6DF; }
+  .phone a:active { opacity: .8; }
+  .phone a:focus-visible, .phone button:focus-visible { outline-color: var(--sun); }
+  @media (max-width: 345px) { .phone .follow svg { display: none; } .phone .wm { font-size: 21px; } .phone .lang button { min-width: 40px; padding: 0 9px; } .phone .order { font-size: 18px; padding: 0 16px; } }
+  /* Phone turned sideways: the words cover the whole screen, so the fade does too. */
+  @media (orientation: landscape) { .phone .video::after { background: rgba(42,20,8,.72); } .phone main { max-width: 600px; margin-right: 0; padding-top: 8px; background: none; } }
+</style>
+</head>
+<body>
+<div class="video" id="video" aria-hidden="true"></div>
+<div class="page">
+  <header>
+    <p class="wm">BUNDEL <span>GOLD</span></p>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-set="en" aria-pressed="true" aria-label="English">EN</button>
+      <button type="button" data-set="hi" lang="hi" aria-pressed="false" aria-label="हिंदी">हिं</button>
+    </div>
+  </header>
+  <main>
+    <h1><span class="t-en">Our website is dropping soon</span><span class="t-hi">हमारी वेबसाइट जल्द आ रही है</span></h1>
+    <p class="until"><span class="t-en">Until then,</span><span class="t-hi">तब तक,</span></p>
+    <a class="order" href="https://wa.me/919501080999" target="_blank" rel="noopener">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+      <span class="t-en">Order on WhatsApp</span><span class="t-hi">WhatsApp पर ऑर्डर करें</span>
+    </a>
+    <nav class="follow" aria-labelledby="follow">
+      <p id="follow"><span class="t-en">Follow us</span><span class="t-hi">हमें फ़ॉलो करें</span></p>
+      <ul>
+        <li><a href="https://www.instagram.com/bundelgold" target="_blank" rel="noopener">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor" stroke="none"/></svg>
+          Instagram</a></li>
+        <li><a href="https://youtube.com/@bundelgold" target="_blank" rel="noopener">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          YouTube</a></li>
+        <li><a href="https://t.me/bundelgold" target="_blank" rel="noopener">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+          Telegram</a></li>
+      </ul>
+    </nav>
+  </main>
+  <div class="art" aria-hidden="true"></div>
+</div>
+<script>
+  (function () {
+    var root = document.documentElement;
+
+    // Language switch; the choice is shared with the full website (same key).
+    var buttons = document.querySelectorAll('.lang button');
+    function show(lang) {
+      root.lang = root.dataset.lang = lang;
+      buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.set === lang)); });
+    }
+    buttons.forEach(function (b) {
+      b.addEventListener('click', function () { show(b.dataset.set); try { localStorage.setItem('bundelgold-lang', b.dataset.set); } catch (e) {} });
+    });
+    show(root.dataset.lang);
+
+    // Background video: phones only. A still picture shows until it plays, and stays if the phone
+    // blocks autoplay (iPhone Low Power Mode) or the owner of the phone has turned animations off.
+    if (!root.classList.contains('phone') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var v = document.createElement('video');
+    ['muted', 'playsinline', 'autoplay', 'loop'].forEach(function (a) { v.setAttribute(a, ''); });
+    v.muted = true;
+    v.disableRemotePlayback = true;
+    v.addEventListener('playing', function () { v.classList.add('on'); });
+    v.src = 'assets/ghee.mp4';
+    document.getElementById('video').appendChild(v);
+    function play() { if (v.paused) { var p = v.play(); if (p) p.catch(function () {}); } }
+    play();
+    document.addEventListener('touchend', play, { passive: true });
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) play(); });
+  })();
+</script>
+</body>
+</html>
